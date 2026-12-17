@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "583380699144",
+    "project_id": "simplebank-b99f1",
+    "storage_bucket": "simplebank-b99f1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:583380699144:android:2301009146219d662269bd",
+        "android_client_info": {
+          "package_name": "com.example.simplebank"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3aM9ibEsJScloZWpDhntsLROSnB2CHEM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

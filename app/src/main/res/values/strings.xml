@@ -1,0 +1,122 @@
+<resources>
+    <string name="app_name">SimpleBank</string>
+
+    <!-- Screen titles -->
+    <string name="title_login">כניסה</string>
+    <string name="title_register">פתיחת חשבון</string>
+    <string name="title_transfer">העברת כסף</string>
+    <string name="title_loan">הלוואה והחזר</string>
+    <string name="title_history">היסטוריית פעולות</string>
+    <string name="title_currency">שערי מטבע</string>
+    <string name="title_assistant">עוזר פיננסי</string>
+    <string name="title_profile">פרופיל</string>
+
+    <!-- Common -->
+    <string name="money">%1$d ₪</string>
+    <string name="money_plus">+%1$d ₪</string>
+    <string name="money_minus">-%1$d ₪</string>
+    <string name="hint_email">אימייל</string>
+    <string name="hint_password">סיסמה</string>
+    <string name="hint_full_name">שם מלא</string>
+    <string name="hint_amount">סכום בשקלים</string>
+    <string name="btn_confirm">אישור</string>
+    <string name="btn_cancel">ביטול</string>
+    <string name="msg_error">הפעולה נכשלה: %1$s</string>
+    <string name="error_email">כתובת אימייל לא תקינה</string>
+    <string name="error_full_name">יש להזין שם מלא</string>
+    <string name="error_amount">יש להזין סכום תקין</string>
+    <string name="error_not_enough_money">אין מספיק כסף בחשבון</string>
+    <string name="error_account_not_found">החשבון לא נמצא</string>
+
+    <!-- Login and register -->
+    <string name="login_welcome">ברוכים הבאים ל-SimpleBank</string>
+    <string name="btn_login">כניסה</string>
+    <string name="btn_go_register">אין לי חשבון, להרשמה</string>
+    <string name="error_password_empty">יש להזין סיסמה</string>
+    <string name="msg_login_failed">האימייל או הסיסמה שגויים</string>
+    <string name="msg_firebase_not_connected">Firebase עדיין לא מחובר: חסר הקובץ app/google-services.json</string>
+    <string name="hint_confirm">אימות סיסמה</string>
+    <string name="btn_register">הרשמה</string>
+    <string name="error_password_short">סיסמה של 6 תווים לפחות</string>
+    <string name="error_password_match">הסיסמאות לא זהות</string>
+    <string name="msg_register_failed">ההרשמה נכשלה: %1$s</string>
+
+    <!-- Home -->
+    <string name="home_balance_label">היתרה שלך</string>
+    <string name="home_debt">חוב הלוואה: %1$d ₪</string>
+    <string name="home_recent">פעולות אחרונות</string>
+    <string name="home_empty">עדיין אין פעולות</string>
+    <string name="btn_transfer">העברת כסף</string>
+    <string name="btn_loan">הלוואה</string>
+    <string name="btn_history">היסטוריה</string>
+    <string name="btn_currency">שערי מטבע</string>
+    <string name="btn_assistant">עוזר פיננסי (AI)</string>
+    <string name="menu_profile">פרופיל</string>
+    <string name="menu_logout">התנתקות</string>
+
+    <!-- Transaction list -->
+    <string name="type_transfer_in">התקבל מ-%1$s</string>
+    <string name="type_transfer_out">נשלח ל-%1$s</string>
+    <string name="type_loan">הלוואה</string>
+    <string name="type_repay">החזר הלוואה</string>
+
+    <!-- Transfer -->
+    <string name="hint_recipient_email">אימייל של המקבל</string>
+    <string name="hint_note">הערה (לא חובה)</string>
+    <string name="btn_send">שליחה</string>
+    <string name="error_same_account">אי אפשר להעביר לעצמך</string>
+    <string name="error_user_not_found">אין משתמש עם האימייל הזה</string>
+    <string name="dialog_transfer_title">לאשר את ההעברה?</string>
+    <string name="dialog_transfer_message">להעביר %1$d ₪ אל %2$s (%3$s)?</string>
+    <string name="msg_transfer_done">הועברו %1$d ₪ אל %2$s</string>
+
+    <!-- Loan -->
+    <string name="loan_balance">יתרה: %1$d ₪</string>
+    <string name="loan_debt">חוב: %1$d ₪</string>
+    <string name="btn_take_loan">לקחת הלוואה</string>
+    <string name="btn_repay">להחזיר</string>
+    <string name="error_loan_amount">סכום בין 1 ל-100,000 ₪</string>
+    <string name="error_repay_too_much">הסכום גדול מהחוב</string>
+    <string name="msg_loan_done">קיבלת הלוואה של %1$d ₪</string>
+    <string name="msg_repay_done">החזרת %1$d ₪</string>
+    <string name="label_reminder">תזכורת להחזר</string>
+    <string name="btn_reminder">בחירת תאריך ושעה</string>
+    <string name="reminder_none">אין תזכורת</string>
+    <string name="reminder_at">תזכורת ב-%1$s</string>
+    <string name="msg_reminder_set">התזכורת נקבעה</string>
+    <string name="msg_reminder_future">יש לבחור זמן עתידי</string>
+    <string name="msg_notifications_denied">בלי הרשאת התראות אי אפשר להזכיר</string>
+    <string name="notification_channel">תזכורות הלוואה</string>
+    <string name="notification_title">הגיע הזמן להחזיר את ההלוואה</string>
+    <string name="notification_text">החוב שלך: %1$d ₪</string>
+
+    <!-- History -->
+    <string-array name="history_filters">
+        <item>הכל</item>
+        <item>כסף שנכנס</item>
+        <item>כסף שיצא</item>
+        <item>הלוואות</item>
+    </string-array>
+
+    <!-- Currency -->
+    <string name="label_currency">מטבע</string>
+    <string name="btn_refresh">רענון</string>
+    <string name="currency_loading">טוען שערים…</string>
+    <string name="currency_fresh">שערים עדכניים מתאריך %1$s</string>
+    <string name="currency_saved">אין אינטרנט: שערים שמורים מתאריך %1$s</string>
+    <string name="currency_failed">לא הצלחנו לטעון את השערים</string>
+
+    <!-- Assistant -->
+    <string name="hint_question">שאלה, למשל: על מה הוצאתי הכי הרבה?</string>
+    <string name="chat_me">אני: %1$s</string>
+    <string name="chat_ai">עוזר: %1$s</string>
+    <string name="error_question">יש לכתוב שאלה</string>
+    <string name="msg_ai_no_key">העוזר לא מוגדר: חסר מפתח Gemini בקובץ local.properties</string>
+    <string name="msg_ai_failed">העוזר לא ענה, נסו שוב</string>
+
+    <!-- Profile -->
+    <string name="switch_notifications">תזכורות הלוואה</string>
+    <string name="btn_save">שמירה</string>
+    <string name="btn_logout">התנתקות</string>
+    <string name="msg_profile_saved">השם נשמר</string>
+</resources>
