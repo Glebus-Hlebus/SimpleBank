@@ -1,5 +1,7 @@
 package com.example.simplebank;
 
+import com.example.simplebank.model.Transaction;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -12,7 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.firebase.auth.FirebaseAuth;
+import com.example.simplebank.services.AuthService;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
@@ -44,12 +46,12 @@ public class HomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
-        if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+        if (!AuthService.getInstance().isLoggedIn()) {
             startActivity(new Intent(this, LoginActivity.class));
             finish();
             return;
         }
-        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        String uid = AuthService.getInstance().getUid();
         db = FirebaseFirestore.getInstance();
         accountRef = db.collection("accounts").document(uid);
 
@@ -147,7 +149,7 @@ public class HomeActivity extends AppCompatActivity {
             return true;
         }
         if (item.getItemId() == R.id.action_logout) {
-            FirebaseAuth.getInstance().signOut();
+            AuthService.getInstance().logout();
             startActivity(new Intent(this, LoginActivity.class));
             finish();
             return true;

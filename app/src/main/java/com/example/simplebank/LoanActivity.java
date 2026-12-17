@@ -1,5 +1,7 @@
 package com.example.simplebank;
 
+import com.example.simplebank.model.Transaction;
+
 import android.Manifest;
 import android.app.AlarmManager;
 import android.app.DatePickerDialog;
@@ -20,7 +22,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import com.google.firebase.auth.FirebaseAuth;
+import com.example.simplebank.services.AuthService;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -64,7 +66,7 @@ public class LoanActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_loan);
         db = FirebaseFirestore.getInstance();
-        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        String uid = AuthService.getInstance().getUid();
         accountRef = db.collection("accounts").document(uid);
         prefs = getSharedPreferences("settings", MODE_PRIVATE);
         initViews();

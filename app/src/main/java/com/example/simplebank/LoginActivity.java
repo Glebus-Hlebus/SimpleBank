@@ -10,15 +10,15 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.FirebaseApp;
-import com.google.firebase.auth.FirebaseAuth;
+import com.example.simplebank.services.AuthCallback;
+import com.example.simplebank.services.AuthService;
 
 // Written with the help of an AI tool (Claude, Anthropic) - see bibliography [AI-1] in the project book.
-// The first screen: sign in with email and password (Firebase Authentication).
+// The first screen: sign in with email and password through AuthService.
 public class LoginActivity extends AppCompatActivity {
 
     private EditText etEmail, etPassword;
     private Button btnLogin, btnGoRegister;
-    private FirebaseAuth auth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,9 +34,8 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        auth = FirebaseAuth.getInstance();
         // Already signed in from last time: go straight to the home screen
-        if (auth.getCurrentUser() != null) {
+        if (AuthService.getInstance().isLoggedIn()) {
             openHome();
             return;
         }
@@ -74,12 +73,18 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         btnLogin.setEnabled(false);
-        auth.signInWithEmailAndPassword(email, password)
-                .addOnSuccessListener(result -> openHome())
-                .addOnFailureListener(e -> {
-                    btnLogin.setEnabled(true);
-                    Toast.makeText(this, R.string.msg_login_failed, Toast.LENGTH_LONG).show();
-                });
+        AuthService.getInstance().login(email, password, new AuthCallback() {
+            @Override
+            public void onSuccess(String uid) {
+                openHome();
+            }
+
+            @Override
+            public void onError(Exception error) {
+                btnLogin.setEnabled(true);
+                Toast.makeText(LoginActivity.this, R.string.msg_login_failed, Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     private void openHome() {

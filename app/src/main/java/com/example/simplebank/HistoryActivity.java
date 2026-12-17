@@ -1,5 +1,7 @@
 package com.example.simplebank;
 
+import com.example.simplebank.model.Transaction;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -12,7 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.firebase.auth.FirebaseAuth;
+import com.example.simplebank.services.AuthService;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 
@@ -69,7 +71,7 @@ public class HistoryActivity extends AppCompatActivity {
     }
 
     private void loadHistory() {
-        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        String uid = AuthService.getInstance().getUid();
         FirebaseFirestore.getInstance()
                 .collection("accounts").document(uid).collection("transactions")
                 .orderBy("timestamp", Query.Direction.DESCENDING)

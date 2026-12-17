@@ -1,4 +1,4 @@
-package com.example.simplebank;
+package com.example.simplebank.model;
 
 // Written with the help of an AI tool (Claude, Anthropic) - see bibliography [AI-1] in the project book.
 // One operation in the account. Saved in Firestore as accounts/{uid}/transactions/{id}.

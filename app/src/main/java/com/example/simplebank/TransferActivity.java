@@ -1,5 +1,8 @@
 package com.example.simplebank;
 
+import com.example.simplebank.model.User;
+import com.example.simplebank.model.Transaction;
+
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;

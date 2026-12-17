@@ -1,5 +1,7 @@
 package com.example.simplebank;
 
+import com.example.simplebank.model.User;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
@@ -9,30 +11,25 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.WriteBatch;
+import com.example.simplebank.services.AuthCallback;
+import com.example.simplebank.services.AuthService;
+import com.example.simplebank.services.FirestoreService;
+import com.example.simplebank.services.SaveCallback;
 
-import java.util.HashMap;
 import java.util.Locale;
-import java.util.Map;
 
 // Written with the help of an AI tool (Claude, Anthropic) - see bibliography [AI-1] in the project book.
-// Registration: creates the user in Firebase Authentication,
-// then the documents users/{uid} and accounts/{uid} (balance 0, debt 0) in Firestore.
+// Registration: AuthService creates the user in Firebase Authentication,
+// then FirestoreService saves the documents users/{uid} and accounts/{uid} (balance 0, debt 0) in Firestore.
 public class RegisterActivity extends AppCompatActivity {
 
     private EditText etFullName, etEmail, etPassword, etConfirm;
     private Button btnRegister;
-    private FirebaseAuth auth;
-    private FirebaseFirestore db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
-        auth = FirebaseAuth.getInstance();
-        db = FirebaseFirestore.getInstance();
         initViews();
         setupListeners();
     }
@@ -81,38 +78,40 @@ public class RegisterActivity extends AppCompatActivity {
         String password = etPassword.getText().toString();
 
         btnRegister.setEnabled(false);
-        auth.createUserWithEmailAndPassword(email, password)
-                .addOnSuccessListener(result -> {
-                    String uid = result.getUser().getUid();
-                    saveUserAndAccount(new User(uid, fullName, email));
-                })
-                .addOnFailureListener(e -> {
-                    btnRegister.setEnabled(true);
-                    Toast.makeText(this, getString(R.string.msg_register_failed, e.getMessage()),
-                            Toast.LENGTH_LONG).show();
-                });
+        AuthService.getInstance().register(email, password, new AuthCallback() {
+            @Override
+            public void onSuccess(String uid) {
+                saveUser(new User(uid, fullName, email));
+            }
+
+            @Override
+            public void onError(Exception error) {
+                showError(error);
+            }
+        });
     }
 
-    // A batch writes both documents together: both are saved, or none
-    private void saveUserAndAccount(User user) {
-        Map<String, Object> account = new HashMap<>();
-        account.put("balance", 0L);
-        account.put("debt", 0L);
+    private void saveUser(User user) {
+        FirestoreService.getInstance().saveUser(user, new SaveCallback() {
+            @Override
+            public void onSuccess() {
+                Toast.makeText(RegisterActivity.this, R.string.msg_register_ok, Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(RegisterActivity.this, HomeActivity.class);
+                // Back from the home screen must not return to registration or login
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+            }
 
-        WriteBatch batch = db.batch();
-        batch.set(db.collection("users").document(user.getUid()), user);
-        batch.set(db.collection("accounts").document(user.getUid()), account);
-        batch.commit()
-                .addOnSuccessListener(unused -> {
-                    Intent intent = new Intent(this, HomeActivity.class);
-                    // Back from the home screen must not return to registration or login
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                    startActivity(intent);
-                })
-                .addOnFailureListener(e -> {
-                    btnRegister.setEnabled(true);
-                    Toast.makeText(this, getString(R.string.msg_register_failed, e.getMessage()),
-                            Toast.LENGTH_LONG).show();
-                });
+            @Override
+            public void onError(Exception error) {
+                showError(error);
+            }
+        });
+    }
+
+    private void showError(Exception error) {
+        btnRegister.setEnabled(true);
+        Toast.makeText(this, getString(R.string.msg_register_failed, error.getMessage()),
+                Toast.LENGTH_LONG).show();
     }
 }

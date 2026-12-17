@@ -1,5 +1,7 @@
 package com.example.simplebank;
 
+import com.example.simplebank.model.User;
+
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -11,12 +13,13 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.DocumentReference;
-import com.google.firebase.firestore.FirebaseFirestore;
+import com.example.simplebank.services.AuthService;
+import com.example.simplebank.services.FirestoreService;
+import com.example.simplebank.services.SaveCallback;
+import com.example.simplebank.services.UserCallback;
 
 // Written with the help of an AI tool (Claude, Anthropic) - see bibliography [AI-1] in the project book.
-// Profile: change the full name (Firestore), turn reminders on/off (SharedPreferences), sign out.
+// Profile: change the full name (FirestoreService), turn reminders on/off (SharedPreferences), sign out.
 public class ProfileActivity extends AppCompatActivity {
 
     private EditText etFullName;
@@ -24,15 +27,14 @@ public class ProfileActivity extends AppCompatActivity {
     private SwitchCompat switchNotifications;
     private Button btnSave, btnLogout;
 
-    private DocumentReference userRef;
+    private String uid;
     private SharedPreferences prefs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
-        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
-        userRef = FirebaseFirestore.getInstance().collection("users").document(uid);
+        uid = AuthService.getInstance().getUid();
         prefs = getSharedPreferences("settings", MODE_PRIVATE);
         initViews();
         setupListeners();
@@ -55,12 +57,18 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void loadProfile() {
-        tvEmail.setText(FirebaseAuth.getInstance().getCurrentUser().getEmail());
+        tvEmail.setText(AuthService.getInstance().getEmail());
         switchNotifications.setChecked(prefs.getBoolean("notifications", true));
-        userRef.get().addOnSuccessListener(document -> {
-            User user = document.toObject(User.class);
-            if (user != null) {
+        FirestoreService.getInstance().loadUser(uid, new UserCallback() {
+            @Override
+            public void onSuccess(User user) {
                 etFullName.setText(user.getFullName());
+            }
+
+            @Override
+            public void onError(Exception error) {
+                Toast.makeText(ProfileActivity.this, getString(R.string.msg_error, error.getMessage()),
+                        Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -71,16 +79,22 @@ public class ProfileActivity extends AppCompatActivity {
             etFullName.setError(getString(R.string.error_full_name));
             return;
         }
-        userRef.update("fullName", fullName)
-                .addOnSuccessListener(unused ->
-                        Toast.makeText(this, R.string.msg_profile_saved, Toast.LENGTH_SHORT).show())
-                .addOnFailureListener(e ->
-                        Toast.makeText(this, getString(R.string.msg_error, e.getMessage()),
-                                Toast.LENGTH_LONG).show());
+        FirestoreService.getInstance().updateName(uid, fullName, new SaveCallback() {
+            @Override
+            public void onSuccess() {
+                Toast.makeText(ProfileActivity.this, R.string.msg_profile_saved, Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onError(Exception error) {
+                Toast.makeText(ProfileActivity.this, getString(R.string.msg_error, error.getMessage()),
+                        Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     private void logout() {
-        FirebaseAuth.getInstance().signOut();
+        AuthService.getInstance().logout();
         Intent intent = new Intent(this, LoginActivity.class);
         // Clear all the screens, so Back does not return into the account
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

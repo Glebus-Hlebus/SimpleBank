@@ -1,5 +1,7 @@
 package com.example.simplebank;
 
+import com.example.simplebank.model.Transaction;
+
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;

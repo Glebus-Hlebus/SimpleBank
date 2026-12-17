@@ -1,5 +1,7 @@
 package com.example.simplebank;
 
+import com.example.simplebank.model.Transaction;
+
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -8,7 +10,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.firebase.auth.FirebaseAuth;
+import com.example.simplebank.services.AuthService;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 
@@ -76,7 +78,7 @@ public class AssistantActivity extends AppCompatActivity {
         btnSend.setEnabled(false);
 
         // First load the user's last operations, then ask the AI about them
-        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        String uid = AuthService.getInstance().getUid();
         FirebaseFirestore.getInstance()
                 .collection("accounts").document(uid).collection("transactions")
                 .orderBy("timestamp", Query.Direction.DESCENDING)

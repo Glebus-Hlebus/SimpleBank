@@ -40,6 +40,7 @@
     <string name="error_password_short">סיסמה של 6 תווים לפחות</string>
     <string name="error_password_match">הסיסמאות לא זהות</string>
     <string name="msg_register_failed">ההרשמה נכשלה: %1$s</string>
+    <string name="msg_register_ok">ההרשמה הצליחה, ברוך הבא!</string>
 
     <!-- Home -->
     <string name="home_balance_label">היתרה שלך</string>
